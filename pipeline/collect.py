@@ -8,12 +8,14 @@ from datetime import datetime, timedelta, timezone
 import feedparser
 
 from .discover import TIMEOUT, UA
-from .util import canonical_url, item_id, iso, strip_html, utcnow
+from .util import canonical_url, item_id, iso, parse_iso, strip_html, utcnow
 
 log = logging.getLogger("collect")
 
 MAX_AGE = timedelta(hours=48)
 MAX_NEW_PER_FEED = 60
+BACKOFF_MIN, BACKOFF_MAX = 15, 120  # دقائق: عند الحجب المؤقت نمهل المصدر ونضاعف المهلة
+BACKOFF_CODES = (403, 429, 500, 502, 503, 504)
 IMG_RE = re.compile(r"<img[^>]+src=[\"']([^\"']+)[\"']", re.I)
 
 
@@ -65,11 +67,16 @@ def fetch_one(session, src, feed, feed_state):
     try:
         r = session.get(feed["url"], headers=headers, timeout=TIMEOUT)
     except Exception as exc:  # noqa: BLE001
-        return {"status": "error", "error": str(exc)[:120], "entries": []}
+        return {"status": "error", "error": str(exc)[:120], "entries": [], "backoff": True}
     if r.status_code == 304:
         return {"status": "ok", "entries": [], "etag": feed_state.get("etag"), "modified": feed_state.get("modified")}
     if r.status_code != 200:
-        return {"status": "error", "error": f"http {r.status_code}", "entries": []}
+        res = {"status": "error", "error": f"http {r.status_code}", "entries": [], "backoff": r.status_code in BACKOFF_CODES}
+        try:
+            res["retry_after"] = int(r.headers.get("Retry-After", ""))
+        except (TypeError, ValueError):
+            pass
+        return res
     parsed = feedparser.parse(r.content)
     return {
         "status": "ok",
@@ -92,7 +99,17 @@ def collect(session, sources, state, workers=12):
     def work(job):
         src, feed = job
         fs = state["feeds"][src["id"]].setdefault("http", {}).setdefault(feed["url"], {})
-        return job, fetch_one(session, src, feed, fs)
+        if fs.get("next") and parse_iso(fs["next"]) > now:  # في مهلة بعد حجب سابق: لا نزعج الموقع
+            return job, {"status": "error", "error": fs.get("last_error") or "backoff", "entries": [], "skipped": True}
+        res = fetch_one(session, src, feed, fs)
+        if res["status"] == "ok":
+            fs["backoff"], fs["next"], fs["last_error"] = 0, None, None
+        elif res.get("backoff"):
+            wait = max(BACKOFF_MIN, min(BACKOFF_MAX, (fs.get("backoff") or BACKOFF_MIN / 2) * 2))
+            if res.get("retry_after"):
+                wait = max(wait, min(BACKOFF_MAX, res["retry_after"] / 60))
+            fs["backoff"], fs["next"], fs["last_error"] = wait, iso(now + timedelta(minutes=wait)), res["error"]
+        return job, res
 
     with ThreadPoolExecutor(max_workers=workers) as pool:
         for (src, feed), res in pool.map(work, jobs):
