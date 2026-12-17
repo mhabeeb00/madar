@@ -73,6 +73,7 @@ label{display:block;margin:10px 0 4px;font-weight:700;font-size:14px}
   <label>مصادر تُستبعد (اسم المصدر في كل سطر)</label><textarea id="exSrc"></textarea>
   <label><input type="checkbox" id="showOrig"> إظهار العنوان الأصلي للأخبار المترجمة</label>
   <button class="btnp" id="save">حفظ</button>
+  <p style="margin-top:14px"><a href="status.html" style="color:var(--accent)">حالة المصادر</a></p>
 </dialog>
 <script>
 const COUNTRIES=[["ALL","الكل"],["KW","الكويت"],["SA","السعودية"],["AE","الإمارات"],["QA","قطر"],["BH","البحرين"],["OM","عُمان"],["WORLD","العالم"]];
@@ -86,7 +87,7 @@ function ago(iso){const m=Math.max(0,Math.round((Date.now()-Date.parse(iso))/600
  if(m<1)return"الآن";if(m<60)return"منذ "+num(m)+" دقيقة";const h=Math.round(m/60);if(h<24)return"منذ "+num(h)+" ساعة";return"منذ "+num(Math.round(h/24))+" يوم"}
 function chips(el,list,cur,fn){el.innerHTML="";list.forEach(([k,t])=>{const b=document.createElement("button");b.className="chip"+(k===cur?" on":"");b.textContent=t;b.onclick=()=>fn(k);el.appendChild(b)})}
 function pass(it){
- if(S.country!=="ALL"){const c=S.country,hit=it.countries.includes(c)||(c!=="WORLD"&&it.sources.some(s=>s.country===c))||(c==="WORLD"&&it.sources.some(s=>s.country==="INT"));if(!hit)return false}
+ if(S.country!=="ALL"&&!it.countries.includes(S.country))return false;
  if(S.topic!=="الكل"&&it.topic!==S.topic)return false;
  const txt=(it.title+" "+it.short).toLowerCase();
  if(S.words.some(w=>w&&txt.includes(w.toLowerCase())))return false;
