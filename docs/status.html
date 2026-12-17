@@ -25,7 +25,7 @@ th{background:#f8f9fb;font-weight:700}
 <main>
 <div class="sum" id="sum"></div>
 <div class="note" id="upd"></div>
-<table><thead><tr><th>المصدر</th><th>الدولة</th><th>الحالة</th><th>أخبار جديدة في آخر تشغيل</th><th>عدد الخلاصات</th></tr></thead><tbody id="rows"></tbody></table>
+<table><thead><tr><th>المصدر</th><th>الدولة</th><th>الحالة</th><th>أخبار جديدة في آخر تشغيل</th><th>عدد الخلاصات</th><th>سبب الخطأ</th></tr></thead><tbody id="rows"></tbody></table>
 <p class="note">الحالة "لا توجد خلاصة" تعني أن النظام لم يجد رابط خلاصة لهذا المصدر، فيُضاف رابطه يدوياً في ملف المصادر. وتتكرر محاولة الاكتشاف كل 24 ساعة.</p>
 </main>
 <script>
@@ -39,8 +39,8 @@ fetch("data/health.json?"+Date.now()).then(r=>r.json()).then(j=>{
  document.getElementById("upd").textContent="آخر تحديث: "+new Date(j.updated).toLocaleString("en-GB");
  const tb=document.getElementById("rows");
  for(const s of src){const tr=document.createElement("tr");const st=ST[s.status]||[s.status,""];
-  [s.name,NAMES[s.country]||s.country,null,num(s.new_last_run||0),num((s.feeds||[]).length)].forEach((v,i)=>{const td=document.createElement("td");
-   if(i===2){td.textContent=st[0];td.className=st[1]}else td.textContent=v;tr.appendChild(td)});
+  [s.name,NAMES[s.country]||s.country,null,num(s.new_last_run||0),num((s.feeds||[]).length),s.status==="error"?(s.last_error||""):""].forEach((v,i)=>{const td=document.createElement("td");
+   if(i===2){td.textContent=st[0];td.className=st[1]}else{td.textContent=v;if(i===5){td.style.direction="ltr";td.style.textAlign="left";td.style.fontSize="12px"}}tr.appendChild(td)});
   tb.appendChild(tr)}
 }).catch(()=>{document.getElementById("upd").textContent="تعذر تحميل ملف الحالة"});
 </script>
