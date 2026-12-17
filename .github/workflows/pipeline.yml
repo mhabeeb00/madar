@@ -1,0 +1,54 @@
+name: madar-pipeline
+
+on:
+  schedule:
+    - cron: "0-59/5 0-23 1-31 1-12 0-6"
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+
+concurrency:
+  group: madar-pipeline
+  cancel-in-progress: false
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: استرجاع الحالة السابقة من gh-pages
+        run: |
+          mkdir -p out
+          git fetch origin gh-pages --depth=1 || true
+          if git rev-parse --verify origin/gh-pages >/dev/null 2>&1; then
+            git --work-tree=out checkout origin/gh-pages -- . || true
+            git reset -q || true
+          fi
+          rm -rf out/.git
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - run: pip install -r requirements.txt
+
+      - name: تشغيل الخط الآلي
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          MADAR_MODEL: ${{ vars.MADAR_MODEL }}
+        run: python -m pipeline.run --state out/data/state.json --out out
+
+      - name: نسخ الواجهة
+        run: cp -r docs/. out/
+
+      - name: نشر
+        uses: peaceiris/actions-gh-pages@v4
+        with:
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          publish_dir: out
+          publish_branch: gh-pages
+          force_orphan: true
