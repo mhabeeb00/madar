@@ -1,5 +1,5 @@
-const SHELL = "madar-shell-v2";
-const DATA = "madar-data-v2";
+const SHELL = "madar-shell-v3";
+const DATA = "madar-data-v3";
 self.addEventListener("install", e => {
   e.waitUntil(caches.open(SHELL).then(c => c.addAll(["./", "index.html", "manifest.json", "icon-192.png"])).then(() => self.skipWaiting()));
 });
@@ -9,8 +9,9 @@ self.addEventListener("activate", e => {
 self.addEventListener("fetch", e => {
   if (e.request.method !== "GET") return;
   const u = new URL(e.request.url);
-  if (u.origin !== location.origin) return;
-  const isData = u.pathname.includes("/data/") || u.pathname.endsWith("ads.json");
+  const isRaw = u.origin === "https://raw.githubusercontent.com";
+  if (u.origin !== location.origin && !isRaw) return;
+  const isData = isRaw || u.pathname.includes("/data/") || u.pathname.endsWith("ads.json");
   const store = isData ? DATA : SHELL;
   e.respondWith(
     fetch(e.request).then(r => {

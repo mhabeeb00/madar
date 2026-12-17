@@ -32,7 +32,7 @@ th{background:#f8f9fb;font-weight:700}
 const NAMES={KW:"الكويت",SA:"السعودية",AE:"الإمارات",QA:"قطر",BH:"البحرين",OM:"عُمان",EG:"مصر",JO:"الأردن",IQ:"العراق",INT:"دولي"};
 const ST={ok:["تعمل","ok"],error:["خطأ","bad"],no_feed:["لا توجد خلاصة","warn"]};
 const num=n=>new Intl.NumberFormat("en-US").format(n);
-fetch("data/health.json?"+Date.now()).then(r=>r.json()).then(j=>{
+fetch("https://raw.githubusercontent.com/mhabeeb00/madar/data/data/health.json?t="+Math.floor(Date.now()/60000)).then(r=>{if(!r.ok)throw 0;return r}).catch(()=>fetch("data/health.json?"+Date.now())).then(r=>r.json()).then(j=>{
  const src=j.sources.slice().sort((a,b)=>({no_feed:0,error:1,ok:2}[a.status]-{no_feed:0,error:1,ok:2}[b.status])||a.name.localeCompare(b.name,"ar"));
  const c={ok:0,error:0,no_feed:0};src.forEach(s=>c[s.status]++);
  document.getElementById("sum").innerHTML=`<div class="box"><b>${num(src.length)}</b>إجمالي المصادر</div><div class="box"><b class="ok">${num(c.ok)}</b>تعمل</div><div class="box"><b class="warn">${num(c.no_feed)}</b>بلا خلاصة</div><div class="box"><b class="bad">${num(c.error)}</b>بها خطأ</div>`;

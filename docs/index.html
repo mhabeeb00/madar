@@ -234,8 +234,9 @@ function ic(n){const s=document.createElementNS("http://www.w3.org/2000/svg","sv
 function h(tag,a,...kids){const e=document.createElement(tag);for(const k in a||{}){const v=a[k];if(v==null||v===false)continue;if(k==="class")e.className=v;else if(k.startsWith("on"))e.addEventListener(k.slice(2),v);else if(k==="style")e.style.cssText=v;else e.setAttribute(k,v===true?"":v)}kids.flat(3).forEach(c=>{if(c==null||c===false)return;e.append(c&&c.nodeType?c:document.createTextNode(c))});return e}
 function ago(iso){const m=Math.max(0,Math.round((Date.now()-Date.parse(iso))/60000));if(m<1)return"الآن";if(m<60)return"منذ "+num(m)+" دقيقة";const hh=Math.round(m/60);if(hh<24)return"منذ "+num(hh)+" ساعة";return"منذ "+num(Math.round(hh/24))+" يوم"}
 function toast(t){const e=$("toast");e.textContent=t;e.classList.add("on");clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove("on"),2200)}
-function saveSet(){sv("madar.set",SET)}
-function applyLook(){const d=document.documentElement;if(!THEMES.some(t=>t[0]===SET.theme))SET.theme="royal";d.dataset.theme=SET.theme;d.dataset.contrast=SET.contrast?"on":"off";d.dataset.motion=SET.motion?"on":"off";d.style.fontSize=(SET.fs/0.0625)+"px";document.querySelector("meta[name=theme-color]").content=(THEMES.find(t=>t[0]===SET.theme)||THEMES[0])[2]}
+const AB=window.AndroidBridge||null;
+function saveSet(){sv("madar.set",SET);if(AB){try{AB.saveSettings(JSON.stringify(SET))}catch{}}}
+function applyLook(){const d=document.documentElement;if(!THEMES.some(t=>t[0]===SET.theme))SET.theme="royal";d.dataset.theme=SET.theme;d.dataset.contrast=SET.contrast?"on":"off";d.dataset.motion=SET.motion?"on":"off";d.style.fontSize=(SET.fs/0.0625)+"px";const tm=(THEMES.find(t=>t[0]===SET.theme)||THEMES[0]);document.querySelector("meta[name=theme-color]").content=tm[2];if(AB){try{AB.setBars(tm[2],["aurora","ocean","mint","coral","sunny"].includes(tm[0]))}catch{}}}
 function safeUrl(u){try{const x=new URL(u);return x.protocol==="https:"||x.protocol==="http:"?x.href:null}catch{return null}}
 function textOf(it){return (it.title+" "+it.short+" "+it.long).toLowerCase()}
 function mine(it){return !SET.countries.length||it.countries.some(c=>SET.countries.includes(c))}
@@ -263,7 +264,8 @@ let speaking=null;
 function listen(text,id){const ss=window.speechSynthesis;if(!ss){toast("جهازك لا يدعم الاستماع");return}
  if(speaking===id){ss.cancel();speaking=null;render();return}
  ss.cancel();const u=new SpeechSynthesisUtterance(text);u.lang="ar-SA";u.rate=SET.rate;u.onend=()=>{speaking=null;render()};u.onerror=u.onend;speaking=id;ss.speak(u);render()}
-async function share(it){const data={title:it.title,text:it.title+"\n"+it.short,url:(safeUrl(it.sources[0].url)||location.href)};
+async function share(it){if(AB){try{AB.share(it.title+"\n"+(safeUrl(it.sources[0].url)||""))}catch{}return}
+ const data={title:it.title,text:it.title+"\n"+it.short,url:(safeUrl(it.sources[0].url)||location.href)};
  try{if(navigator.share)await navigator.share(data);else{await navigator.clipboard.writeText(data.title+"\n"+data.url);toast("نُسخ الرابط")}}catch{}}
 function transUrl(it,lang){return "https://translate.google.com/?sl=ar&tl="+lang+"&op=translate&text="+encodeURIComponent(it.title+"\n\n"+it.long)}
 
@@ -379,10 +381,12 @@ function listBox(key,ph){const t=h("textarea",{placeholder:ph,onchange:e=>{SET[k
 function stepChips(list,cur,fn,multi){const w=h("div",{class:"chips",style:"flex-wrap:wrap"});list.forEach(([k,t])=>w.append(h("button",{class:"chip sm"+((multi?cur.includes(k):cur===k)?" on":""),onclick:()=>{fn(k);settingsRedraw()}},t)));return w}
 let deferred=null;
 function settingsRedraw(){const y=window.scrollY;const open=[...document.querySelectorAll("details.sec")].map(d=>d.open);render();document.querySelectorAll("details.sec").forEach((d,i)=>{d.open=!!open[i]});window.scrollTo(0,y)}
-async function askNotify(){if(!("Notification" in window)){toast("جهازك لا يدعم الإشعارات");return false}
+async function askNotify(){if(AB){if(AB.hasNotifyPermission())return true;AB.requestNotifyPermission();toast("اسمح بالإشعارات من النافذة ثم اضغط مرة أخرى");return false}
+ if(!("Notification" in window)){toast("جهازك لا يدعم الإشعارات");return false}
  if(Notification.permission==="default")await Notification.requestPermission();
  if(Notification.permission!=="granted"){toast("لم يُسمح بالإشعارات من المتصفح");return false}return true}
-async function pushNote(title,body,tag){if(!("Notification" in window)||Notification.permission!=="granted")return;
+async function pushNote(title,body,tag){if(AB){try{AB.notify(title,body)}catch{}return}
+ if(!("Notification" in window)||Notification.permission!=="granted")return;
  try{const reg=await navigator.serviceWorker.ready;await reg.showNotification(title,{body,tag,icon:"icon-192.png",lang:"ar",dir:"rtl",data:{url:"./"}})}catch{try{new Notification(title,{body})}catch{}}}
 
 function settingsView(m){
@@ -418,7 +422,7 @@ function settingsView(m){
   setRow("وقت خلاصة الصباح",null,h("input",{type:"time",value:SET.digest.morning,onchange:e=>{SET.digest.morning=e.target.value;saveSet()}})),
   setRow("وقت خلاصة المساء",null,h("input",{type:"time",value:SET.digest.evening,onchange:e=>{SET.digest.evening=e.target.value;saveSet()}})),
   setRow("جرّب الآن",null,h("button",{class:"btn",onclick:async()=>{if(await askNotify()){pushNote("\"مدار\"","هذا إشعار تجريبي","test");toast("أُرسل إشعار تجريبي")}}},ic("bell"),"إشعار تجريبي")),
-  h("p",{class:"sub",style:"margin-top:.6rem"},"ملاحظة: في هذه النسخة تصلك الإشعارات حين يكون التطبيق مفتوحاً أو في الخلفية القريبة. الإشعارات التي تصل والتطبيق مغلق تماماً تحتاج خادم إشعارات، وهي من المرحلة التالية.")));
+  h("p",{class:"sub",style:"margin-top:.6rem"},AB?"في تطبيق أندرويد يفحص \"مدار\" الأخبار كل 15 دقيقة تقريباً ويرسل لك العاجل والخلاصة حتى والتطبيق مغلق. قد يؤخر نظام الجوال الفحص إن كان التوفير في البطارية مفعلاً، فاستثنِ \"مدار\" منه.":"ملاحظة: في المتصفح تصلك الإشعارات حين يكون التطبيق مفتوحاً. ثبّت تطبيق الأندرويد لتصلك والتطبيق مغلق.")));
  const rate=h("input",{type:"range",min:"0.7",max:"1.4",step:"0.1",value:SET.rate,onchange:e=>{SET.rate=+e.target.value;saveSet()}});
  m.append(sec("الاستماع والترجمة",false,
   setRow("سرعة القراءة الصوتية","يقرأ الجهاز الملخص بصوته العربي",rate,true),
@@ -426,7 +430,8 @@ function settingsView(m){
   h("p",{class:"sub"},"الأخبار الأجنبية تُعرض بالعربية تلقائياً، ويظهر العنوان الأصلي تحتها.")));
  const sug=h("input",{type:"text",placeholder:"رابط موقع أو خلاصة RSS",style:"flex:1;min-width:0"});
  const inst=h("div");
- if(deferred)inst.append(h("button",{class:"btn p",onclick:async()=>{deferred.prompt();await deferred.userChoice;deferred=null;settingsRedraw()}},"ثبّت التطبيق على جهازك"));
+ if(AB)inst.append(h("p",{class:"sub"},"أنت تستخدم تطبيق \"مدار\" لأندرويد، وتتحدث الأخبار والتصميم تلقائياً دون تثبيت جديد."));
+ else if(deferred)inst.append(h("button",{class:"btn p",onclick:async()=>{deferred.prompt();await deferred.userChoice;deferred=null;settingsRedraw()}},"ثبّت التطبيق على جهازك"));
  else inst.append(h("p",{class:"sub"},"على الآيفون: زر المشاركة ثم إضافة إلى الشاشة الرئيسية. على أندرويد: قائمة المتصفح ثم تثبيت التطبيق."));
  const imp=h("input",{type:"file",accept:"application/json",style:"display:none",onchange:async e=>{try{const j=JSON.parse(await e.target.files[0].text());SET=Object.assign(JSON.parse(JSON.stringify(DEF)),j.set||{});SAVED=j.saved||[];FOL=j.follow||[];saveSet();sv("madar.saved",SAVED);sv("madar.follow",FOL);applyLook();toast("تم الاستيراد");settingsRedraw()}catch{toast("الملف غير صالح")}}});
  let rst=0;
@@ -463,15 +468,21 @@ function render(){applyLook();drawChips();drawTabs();drawTicker();$("chCountry")
  ({home:homeView,digest:digestView,stories:storiesView,saved:savedView,settings:settingsView})[S.tab](m)}
 
 function quiet(){if(!SET.notify.quietOn)return false;const n=new Date();const p=x=>{const [a,b]=x.split(":");return +a+(+b)/60};const c=n.getHours()+n.getMinutes()/60,a=p(SET.notify.from),b=p(SET.notify.to);return a<=b?(c>=a&&c<b):(c>=a||c<b)}
-function checkBreaking(){if(!SET.notify.on)return;const day=new Date().toISOString().slice(0,10);const st=ls("madar.nstate",{day,n:0,ids:[]});if(st.day!==day){st.day=day;st.n=0}
+function checkBreaking(){if(AB||!SET.notify.on)return;const day=new Date().toISOString().slice(0,10);const st=ls("madar.nstate",{day,n:0,ids:[]});if(st.day!==day){st.day=day;st.n=0}
  const fresh=S.items.filter(i=>i.breaking&&i.importance>=4&&!excluded(i)&&mine(i)&&!st.ids.includes(i.id)&&Date.now()-Date.parse(i.published)<108e5);
  fresh.forEach(i=>{st.ids.push(i.id);if(!S.first||Date.now()-Date.parse(i.published)<18e5){if(st.n<SET.notify.cap&&!quiet()){st.n++;pushNote("عاجل | \"مدار\"",i.title,i.id)}}});
  st.ids=st.ids.slice(-200);sv("madar.nstate",st)}
-function checkDigest(){if(!SET.digest.on)return;const n=new Date(),hm=String(n.getHours()).padStart(2,"0")+":"+String(n.getMinutes()).padStart(2,"0"),day=n.toISOString().slice(0,10);
+function checkDigest(){if(AB||!SET.digest.on)return;const n=new Date(),hm=String(n.getHours()).padStart(2,"0")+":"+String(n.getMinutes()).padStart(2,"0"),day=n.toISOString().slice(0,10);
  [["morning","خلاصة الصباح جاهزة"],["evening","خلاصة المساء جاهزة"]].forEach(([k,msg])=>{const key="madar.dg."+k;if(SET.digest[k]===hm&&ls(key,"")!==day){sv(key,day);pushNote("\"مدار\"",msg+": أهم عشرة أخبار بانتظارك","dg"+k)}})}
 
-async function load(manual){const prev=S.updated;
- try{const r=await fetch("data/feed.json?"+Date.now(),{cache:"no-store"});if(!r.ok)throw 0;const j=await r.json();S.items=j.items||[];S.updated=j.updated;S.offline=false;if(manual)toast("تم التحديث")}
+const DATA="https://raw.githubusercontent.com/mhabeeb00/madar/data/data/";
+async function getFeed(){
+ try{const r=await fetch(DATA+"feed.json?t="+Math.floor(Date.now()/60000),{cache:"no-store"});if(r.ok)return await r.json()}catch{}
+ const r2=await fetch("data/feed.json?"+Date.now(),{cache:"no-store"});if(!r2.ok)throw 0;return await r2.json()}
+async function load(manual){const prev=S.updated;const old=new Set(S.items.map(i=>i.id));
+ try{const j=await getFeed();S.items=j.items||[];S.updated=j.updated;S.offline=false;
+  if(manual)toast("تم التحديث");
+  else if(!S.first&&S.items.length){const f=S.items.filter(i=>!old.has(i.id)).length;if(f)toast("وصل "+num(f)+" خبر جديد")}}
  catch{S.offline=true;if(manual)toast("تعذر التحديث، أنت بلا اتصال")}
  if(manual||S.first||S.updated!==prev){if(S.tab!=="settings")render();else drawTicker()}
  checkBreaking();S.first=false}
@@ -485,7 +496,7 @@ document.addEventListener("keydown",e=>{if(e.key==="Escape")closeSheet()});
 const P=new URLSearchParams(location.search);if(P.get("tab")==="digest"){S.tab="digest"}const sharedUrl=P.get("url")||(/https?:\/\/\S+/.exec(P.get("text")||"")||[])[0];
 $("mark").innerHTML='<svg viewBox="0 0 32 32" fill="none"><ellipse cx="16" cy="16" rx="13" ry="6" transform="rotate(-30 16 16)" stroke="currentColor" stroke-width="2.2"/><circle cx="16" cy="16" r="4.4" fill="currentColor"/><circle cx="27.3" cy="9.5" r="2.4" fill="currentColor"/></svg>';
 try{$("dateL").textContent=new Intl.DateTimeFormat("ar-u-ca-gregory-nu-latn",{weekday:"long",day:"numeric",month:"long"}).format(new Date())}catch{}
-applyLook();render();load();loadAds();setInterval(load,12e4);setInterval(checkDigest,3e4);
+applyLook();saveSet();render();load();loadAds();setInterval(load,6e4);setInterval(checkDigest,3e4);
 if(sharedUrl){history.replaceState(null,"",location.pathname);setTimeout(()=>sheet(()=>h("div",null,h("h3",null,"رابط وصلك للمشاركة"),h("p",{class:"long",style:"direction:ltr;word-break:break-all"},sharedUrl),h("p",{class:"sub"},"أرسله إلى فريق \"مدار\" لإضافة الخبر أو المصدر."),h("div",{class:"btns"},h("button",{class:"btn p",onclick:()=>{suggest(sharedUrl);closeSheet()}},"إرسال إلى \"مدار\"")))),400)}
 if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{});
 </script>
