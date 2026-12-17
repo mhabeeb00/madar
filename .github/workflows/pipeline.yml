@@ -39,6 +39,7 @@ jobs:
       - name: تشغيل الخط الآلي
         env:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           MADAR_MODEL: ${{ vars.MADAR_MODEL }}
         run: python -m pipeline.run --state out/data/state.json --out out
 
