@@ -37,19 +37,11 @@ SOURCES = [
  {"id":"c","name":"ج","country":"QA","homepage":"https://c.example","lang":"ar","type":"صحيفة"},
 ]
 
-class FakeBlock: 
-    type="text"
-    def __init__(s,t): s.text=t
-class FakeResp:
-    def __init__(s,t): s.content=[FakeBlock(t)]
 class FakeClient:
-    class messages:
-        calls=0
-        @classmethod
-        def create(cls, **kw):
-            cls.calls+=1
-            ids=[l.split('id="')[1].split('"')[0] for l in kw["messages"][0]["content"].split("\n") if l.startswith("<article")]
-            return FakeResp("```json\n"+json.dumps([{"id":i,"title_ar":"عنوان "+i[:4],"short":"ملخص","long":"ملخص طويل","topic":"اقتصاد","countries":["KW","XX"],"importance":9,"breaking":True} for i in ids], ensure_ascii=False)+"\n```")
+    name = "fake"; model = "fake"
+    def complete(self, system, user):
+        ids = [l.split('id="')[1].split('"')[0] for l in user.split("\n") if l.startswith("<article")]
+        return "```json\n" + json.dumps([{"id": i, "title_ar": "عنوان " + i[:4], "short": "ملخص", "long": "ملخص طويل", "topic": "اقتصاد", "countries": ["KW", "XX"], "importance": 9, "breaking": True} for i in ids], ensure_ascii=False) + "\n```"
 
 def test_all():
     s = S(); state = run.load_state(None)
@@ -82,3 +74,28 @@ def test_all():
 
 if __name__ == "__main__":
     test_all()
+
+
+def test_provider_choice():
+    assert enrich.make_client({}) is None
+    assert enrich.make_client({"GEMINI_API_KEY": "g"}).name == "gemini"
+    assert enrich.make_client({"GEMINI_API_KEY": "g"}).model == "gemini-3.5-flash-lite"
+    assert enrich.make_client({"GEMINI_API_KEY": "g", "MADAR_MODEL": "m"}).model == "m"
+    import types
+    c = enrich.GeminiClient("k")
+    class Resp:
+        status_code = 200
+        def raise_for_status(self): pass
+        def json(self): return {"candidates": [{"content": {"parts": [{"text": "[1]"}, {"text": "2"}]}}]}
+    seen = {}
+    c.http = types.SimpleNamespace(post=lambda url, json=None, headers=None, timeout=None: (seen.update(url=url, h=headers, b=json), Resp())[1])
+    assert c.complete("s", "u") == "[1]2" and "gemini-3.5-flash-lite:generateContent" in seen["url"] and seen["h"]["x-goog-api-key"] == "k"
+    assert seen["b"]["systemInstruction"]["parts"][0]["text"] == "s"
+    class R429(Resp): status_code = 429
+    c.http = types.SimpleNamespace(post=lambda *a, **k: R429())
+    try: c.complete("s", "u"); assert False
+    except enrich.RateLimited: pass
+    print("provider OK")
+
+if __name__ == "__main__":
+    test_provider_choice()

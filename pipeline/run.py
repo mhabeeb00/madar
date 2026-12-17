@@ -58,13 +58,12 @@ def ensure_feeds(session, sources, state):
 
 
 def make_client():
-    key = os.environ.get("ANTHROPIC_API_KEY")
-    if not key:
-        log.warning("ANTHROPIC_API_KEY not set: running without AI enrichment")
-        return None
-    import anthropic
-
-    return anthropic.Anthropic(api_key=key)
+    client = enrich.make_client()
+    if client is None:
+        log.warning("no AI key set: running without AI enrichment")
+    else:
+        log.info("AI provider: %s model: %s", client.name, client.model)
+    return client
 
 
 def main(argv=None):

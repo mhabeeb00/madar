@@ -15,7 +15,6 @@ TOPICS = ["سياسة", "اقتصاد", "رياضة", "تقنية", "صحة", "�
 COUNTRIES = "KW SA AE QA BH OM EG JO IQ SY LB PS YE SD LY TN DZ MA MR WORLD".split()
 COUNTRY_PRIORITY = {"KW": 0, "SA": 1, "AE": 1, "QA": 1, "BH": 1, "OM": 1}
 
-MODEL = (os.environ.get("MADAR_MODEL") or "claude-haiku-5-5")
 BATCH = int(os.environ.get("MADAR_BATCH", "8"))
 MAX_PER_RUN = int(os.environ.get("MADAR_MAX_PER_RUN", "48"))
 MAX_PER_DAY = int(os.environ.get("MADAR_MAX_PER_DAY", "3000"))
@@ -35,6 +34,66 @@ countries: قائمة رموز الدول المعنية بالخبر من {json
 importance: عدد من 1 إلى 5 (5 حدث كبير يهم الجمهور العربي كله، 1 خبر عابر).
 breaking: true فقط إن كان الخبر عاجلاً حقاً وقت صدوره.
 استخدم الأرقام 0-9 دائماً، ولا تستخدم الرمز النجمة."""
+
+
+class GeminiClient:
+    """عميل Gemini عبر REST بلا مكتبات إضافية. نموذج افتراضي رخيص ومناسب للتلخيص والترجمة."""
+    name = "gemini"
+    default_model = "gemini-3.5-flash-lite"
+
+    def __init__(self, api_key, model=None, session=None):
+        import requests
+
+        self.key = api_key
+        self.model = model or self.default_model
+        self.http = session or requests.Session()
+
+    def complete(self, system, user):
+        url = f"https://generativelanguage.googleapis.com/v1beta/models/{self.model}:generateContent"
+        body = {
+            "systemInstruction": {"parts": [{"text": system}]},
+            "contents": [{"role": "user", "parts": [{"text": user}]}],
+            "generationConfig": {"responseMimeType": "application/json", "temperature": 0.2, "maxOutputTokens": 6000},
+        }
+        r = self.http.post(url, json=body, headers={"x-goog-api-key": self.key}, timeout=90)
+        if r.status_code == 429:
+            raise RateLimited("gemini 429")
+        r.raise_for_status()
+        data = r.json()
+        parts = (data.get("candidates") or [{}])[0].get("content", {}).get("parts", [])
+        return "".join(p.get("text", "") for p in parts)
+
+
+class AnthropicClient:
+    name = "anthropic"
+    default_model = "claude-haiku-5-5"
+
+    def __init__(self, api_key, model=None):
+        import anthropic
+
+        self.cli = anthropic.Anthropic(api_key=api_key)
+        self.model = model or self.default_model
+
+    def complete(self, system, user):
+        resp = self.cli.messages.create(model=self.model, max_tokens=3500, system=system, messages=[{"role": "user", "content": user}])
+        return "".join(b.text for b in resp.content if getattr(b, "type", "") == "text")
+
+
+class RateLimited(Exception):
+    pass
+
+
+def make_client(env=None):
+    """يختار المزود: MADAR_PROVIDER صراحة، وإلا Gemini إن وُجد مفتاحه، وإلا Anthropic، وإلا لا شيء."""
+    env = os.environ if env is None else env
+    model = env.get("MADAR_MODEL") or None
+    prov = (env.get("MADAR_PROVIDER") or "").lower()
+    gk, ak = env.get("GEMINI_API_KEY"), env.get("ANTHROPIC_API_KEY")
+    if prov == "anthropic" and ak or (not prov and not gk and ak):
+        return AnthropicClient(ak, model)
+    if gk:
+        return GeminiClient(gk, model)
+    return None
 
 
 def fallback(c):
@@ -92,9 +151,11 @@ def enrich(state, client=None):
             for c in part
         )
         try:
-            resp = client.messages.create(model=MODEL, max_tokens=3500, system=SYSTEM, messages=[{"role": "user", "content": payload}])
-            data = _extract_json("".join(b.text for b in resp.content if getattr(b, "type", "") == "text"))
+            data = _extract_json(client.complete(SYSTEM, payload))
             by_id = {str(r.get("id")): r for r in data if isinstance(r, dict)}
+        except RateLimited:
+            log.warning("rate limited: stop this run, retry next run")
+            break
         except Exception as exc:  # noqa: BLE001
             log.warning("enrich batch failed: %s", exc)
             by_id = {}
