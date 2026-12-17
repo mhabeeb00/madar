@@ -99,3 +99,20 @@ def test_provider_choice():
 
 if __name__ == "__main__":
     test_provider_choice()
+
+
+def test_candidates_and_retry():
+    s = S()
+    src = {"id": "d", "name": "د", "country": "OM", "homepage": "https://d.example", "lang": "ar", "type": "صحيفة",
+           "candidates": ["https://bad.example/rss", "https://a.example/rss"]}
+    found = discover.discover(s, src)
+    assert found and found[0]["url"] == "https://a.example/rss", found
+    st = run.load_state(None)
+    st["feeds"]["c"] = {"name": "ج", "country": "QA", "list": [], "checked": "2999-01-01T00:00:00Z"}  # فشل سابق بنسخة قديمة
+    run.ensure_feeds(s, SOURCES, st)
+    assert st["feeds"]["c"]["list"], "old-version failure must be retried"
+    print("candidates OK")
+
+
+if __name__ == "__main__":
+    test_candidates_and_retry()

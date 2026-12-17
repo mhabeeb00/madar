@@ -1,5 +1,6 @@
 """كشف خلاصات RSS تلقائياً من الصفحة الرئيسية لكل موقع، دون إدخال يدوي."""
 import logging
+import time
 from urllib.parse import urljoin, urlsplit
 
 import feedparser
@@ -9,9 +10,11 @@ log = logging.getLogger("discover")
 
 UA = "MadarBot/0.1 (news aggregator; contact via repository)"
 TIMEOUT = 15
-COMMON_PATHS = ["/feed", "/feed/", "/rss", "/rss/", "/rss.xml", "/feeds/rss", "/feed.xml", "/atom.xml", "/index.xml"]
+COMMON_PATHS = ["/feed", "/feed/", "/rss", "/rss/", "/rss.xml", "/rss/all", "/feeds/rss", "/feeds/all.xml", "/feed.xml", "/atom.xml", "/index.xml", "/rss/index.xml"]
+VERSION = 2  # يُرفع عند تحسين الاكتشاف ليعاد فحص المصادر التي فشلت سابقاً
 FEED_TYPES = ("application/rss+xml", "application/atom+xml", "application/rdf+xml", "text/xml", "application/xml")
-GL = {"KW": "KW", "SA": "SA", "AE": "AE", "QA": "QA", "BH": "BH", "OM": "OM", "EG": "EG"}
+# طبعات أخبار جوجل العربية المدعومة فقط، وغيرها يرجع نتائج فارغة
+GL = {"SA": "SA", "AE": "AE", "EG": "EG"}
 
 
 def _get(session, url):
@@ -44,7 +47,10 @@ def discover(session, src, max_feeds=3):
         if n > 0:
             found.append({"url": url, "kind": kind, "entries": n})
 
-    r = _get(session, home)
+    for url in src.get("candidates", []):
+        add(url, "native")
+
+    r = _get(session, home) if not found else None
     candidates = []
     if r is not None and r.status_code == 200:
         soup = BeautifulSoup(r.text, "lxml")
@@ -62,14 +68,20 @@ def discover(session, src, max_feeds=3):
     if not found:
         parts = urlsplit(home)
         base = f"{parts.scheme}://{parts.netloc}"
+        under_home = home.rstrip("/")
         for path in COMMON_PATHS:
             add(base + path, "native")
             if found:
                 break
+            if under_home != base:
+                add(under_home + path, "native")
+                if found:
+                    break
 
     if not found:  # بديل أخير: أخبار جوجل لنطاق الموقع. أضعف لأن الروابط تمر عبر جوجل.
         domain = urlsplit(home).netloc.replace("www.", "")
-        cc = GL.get(src["country"], "KW")
+        cc = GL.get(src["country"], "SA")
+        time.sleep(1.5)  # تفادي حجب جوجل عند كثرة الطلبات المتتالية
         url = f"https://news.google.com/rss/search?q=site:{domain}&hl=ar&gl={cc}&ceid={cc}:ar"
         add(url, "gnews")
     return found

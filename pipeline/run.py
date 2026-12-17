@@ -15,7 +15,7 @@ from . import cluster, collect, discover, enrich
 from .util import iso, parse_iso, utcnow
 
 log = logging.getLogger("run")
-DISCOVER_PER_RUN = 12
+DISCOVER_PER_RUN = 20
 RETRY_HOURS = 24
 
 
@@ -46,7 +46,7 @@ def ensure_feeds(session, sources, state):
             fe["list"] = [{"url": u, "kind": "native"} for u in src["feeds"]]
             fe["checked"] = iso(now)
             continue
-        stale = fe["checked"] is None or (now - parse_iso(fe["checked"])).total_seconds() > RETRY_HOURS * 3600
+        stale = fe["checked"] is None or fe.get("v") != discover.VERSION or (now - parse_iso(fe["checked"])).total_seconds() > RETRY_HOURS * 3600
         if fe["list"] or not stale:
             continue
         if todo >= DISCOVER_PER_RUN:
@@ -54,6 +54,7 @@ def ensure_feeds(session, sources, state):
         todo += 1
         fe["list"] = discover.discover(session, src)
         fe["checked"] = iso(now)
+        fe["v"] = discover.VERSION
         log.info("discover %s -> %d feeds", src["id"], len(fe["list"]))
 
 
