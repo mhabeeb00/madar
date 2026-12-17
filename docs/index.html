@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0b1b33">
+<title>"مدار" | أخبار العالم العربي</title>
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Kufi+Arabic:wght@500;700&family=Noto+Sans+Arabic:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f4f5f7;--card:#fff;--ink:#14213d;--mute:#667085;--line:#e4e7ec;--accent:#1f5fbf;--red:#c62828;--navy:#0b1b33}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Sans Arabic",system-ui,sans-serif;line-height:1.7;font-variant-numeric:tabular-nums}
+header{position:sticky;top:0;z-index:5;background:var(--navy);color:#fff;padding:10px 14px 0}
+.top{display:flex;align-items:center;gap:10px}
+.logo{font-family:"Noto Kufi Arabic";font-weight:700;font-size:22px;flex:1}
+.logo small{font-weight:500;font-size:12px;opacity:.7;margin-inline-start:8px}
+button{font-family:inherit;cursor:pointer}
+.icon{background:rgba(255,255,255,.12);border:0;color:#fff;border-radius:10px;padding:6px 12px;font-size:14px}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:10px 0;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;border:1px solid rgba(255,255,255,.25);background:transparent;color:#fff;border-radius:999px;padding:4px 14px;font-size:14px}
+.chip.on{background:#fff;color:var(--navy);border-color:#fff;font-weight:700}
+.sub{background:#fff;border-bottom:1px solid var(--line);padding:8px 14px;display:flex;gap:8px;align-items:center;overflow-x:auto}
+.sub .chip{border-color:var(--line);color:var(--ink)}
+.sub .chip.on{background:var(--navy);color:#fff;border-color:var(--navy)}
+.sub input{flex:1;min-width:120px;border:1px solid var(--line);border-radius:10px;padding:6px 10px;font-family:inherit;font-size:14px}
+main{max-width:760px;margin:0 auto;padding:12px}
+.meta{color:var(--mute);font-size:12px;margin:4px 2px 10px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;margin-bottom:12px;overflow:hidden}
+.card img{width:100%;max-height:220px;object-fit:cover;display:block;background:#e9ecf1}
+.body{padding:12px 14px}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-size:12px;color:var(--mute)}
+.tag{background:#eef3fb;color:var(--accent);border-radius:6px;padding:0 8px}
+.brk{background:var(--red);color:#fff;border-radius:6px;padding:0 8px;font-weight:700}
+h2{font-family:"Noto Kufi Arabic";font-size:17px;line-height:1.6;margin:6px 0}
+.orig{direction:ltr;text-align:left;color:var(--mute);font-size:13px;margin:0 0 6px}
+p{margin:6px 0}
+.more{background:none;border:0;color:var(--accent);padding:0;font-size:14px}
+.srcs{display:none;margin-top:8px;border-top:1px solid var(--line);padding-top:8px}
+.card.open .srcs{display:block}.card.open .short{display:none}.card:not(.open) .long{display:none}
+.srcbtn{display:inline-block;margin:3px 0 3px 6px;border:1px solid var(--line);background:#fff;border-radius:8px;padding:3px 10px;font-size:13px;color:var(--ink);text-decoration:none}
+.srcbtn:hover{border-color:var(--accent);color:var(--accent)}
+.empty{text-align:center;color:var(--mute);padding:40px 10px}
+dialog{border:0;border-radius:16px;max-width:520px;width:92%;padding:16px;direction:rtl;font-family:inherit}
+dialog::backdrop{background:rgba(0,0,0,.45)}
+dialog textarea{width:100%;height:90px;border:1px solid var(--line);border-radius:10px;padding:8px;font-family:inherit}
+dialog h3{font-family:"Noto Kufi Arabic";margin:0 0 6px}
+label{display:block;margin:10px 0 4px;font-weight:700;font-size:14px}
+.btnp{background:var(--navy);color:#fff;border:0;border-radius:10px;padding:8px 18px;margin-top:12px}
+</style>
+</head>
+<body>
+<header>
+  <div class="top"><div class="logo">"مدار"<small>أخبار العالم العربي</small></div><button class="icon" id="openSet">تخصيص</button></div>
+  <div class="chips" id="countries"></div>
+</header>
+<div class="sub" id="topics"></div>
+<main>
+  <div class="sub" style="border:0;background:none;padding:0 0 8px">
+    <input id="q" type="search" placeholder="ابحث في الأخبار">
+    <button class="chip" id="sort" style="border-color:var(--line);color:var(--ink)">الأحدث</button>
+  </div>
+  <div class="meta" id="meta"></div>
+  <div id="list"></div>
+</main>
+<dialog id="set">
+  <h3>تخصيص "مدار"</h3>
+  <label>كلمات تُستبعد من الأخبار (كلمة في كل سطر)</label><textarea id="exWords"></textarea>
+  <label>مصادر تُستبعد (اسم المصدر في كل سطر)</label><textarea id="exSrc"></textarea>
+  <label><input type="checkbox" id="showOrig"> إظهار العنوان الأصلي للأخبار المترجمة</label>
+  <button class="btnp" id="save">حفظ</button>
+</dialog>
+<script>
+const COUNTRIES=[["ALL","الكل"],["KW","الكويت"],["SA","السعودية"],["AE","الإمارات"],["QA","قطر"],["BH","البحرين"],["OM","عُمان"],["WORLD","العالم"]];
+const NAMES={KW:"الكويت",SA:"السعودية",AE:"الإمارات",QA:"قطر",BH:"البحرين",OM:"عُمان",EG:"مصر",JO:"الأردن",IQ:"العراق",SY:"سوريا",LB:"لبنان",PS:"فلسطين",YE:"اليمن",SD:"السودان",LY:"ليبيا",TN:"تونس",DZ:"الجزائر",MA:"المغرب",MR:"موريتانيا",WORLD:"العالم"};
+const ls=(k,d)=>{try{const v=localStorage.getItem(k);return v===null?d:JSON.parse(v)}catch{return d}};
+const sv=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch{}};
+const S={country:ls("country","KW"),topic:"الكل",sort:"time",q:"",words:ls("exWords",[]),srcs:ls("exSrc",[]),orig:ls("orig",true),items:[],updated:null};
+const $=id=>document.getElementById(id);
+const num=n=>new Intl.NumberFormat("en-US").format(n);
+function ago(iso){const m=Math.max(0,Math.round((Date.now()-Date.parse(iso))/60000));
+ if(m<1)return"الآن";if(m<60)return"منذ "+num(m)+" دقيقة";const h=Math.round(m/60);if(h<24)return"منذ "+num(h)+" ساعة";return"منذ "+num(Math.round(h/24))+" يوم"}
+function chips(el,list,cur,fn){el.innerHTML="";list.forEach(([k,t])=>{const b=document.createElement("button");b.className="chip"+(k===cur?" on":"");b.textContent=t;b.onclick=()=>fn(k);el.appendChild(b)})}
+function pass(it){
+ if(S.country!=="ALL"){const c=S.country,hit=it.countries.includes(c)||(c!=="WORLD"&&it.sources.some(s=>s.country===c))||(c==="WORLD"&&it.sources.some(s=>s.country==="INT"));if(!hit)return false}
+ if(S.topic!=="الكل"&&it.topic!==S.topic)return false;
+ const txt=(it.title+" "+it.short).toLowerCase();
+ if(S.words.some(w=>w&&txt.includes(w.toLowerCase())))return false;
+ if(it.sources.every(s=>S.srcs.includes(s.name)))return false;
+ if(S.q&&!txt.includes(S.q.toLowerCase()))return false;return true}
+function score(it){const age=(Date.now()-Date.parse(it.published))/3600000;return it.importance*10+Math.min(it.sources.length,8)*3-age*1.2+(it.breaking?15:0)}
+function render(){
+ const topics=["الكل",...new Set(S.items.map(i=>i.topic))].filter(Boolean);
+ chips($("countries"),COUNTRIES,S.country,k=>{S.country=k;sv("country",k);render()});
+ chips($("topics"),topics.map(t=>[t,t]),S.topic,k=>{S.topic=k;render()});
+ let list=S.items.filter(pass);
+ if(S.sort==="rank")list.sort((a,b)=>score(b)-score(a));
+ $("sort").textContent=S.sort==="time"?"الأحدث":"الأهم";
+ $("meta").textContent=S.updated?`${num(list.length)} خبر · آخر تحديث ${ago(S.updated)}`:"";
+ const box=$("list");box.innerHTML="";
+ if(!list.length){box.innerHTML='<div class="empty">لا توجد أخبار مطابقة الآن</div>';return}
+ for(const it of list.slice(0,120)){
+  const d=document.createElement("article");d.className="card";
+  const ctry=it.countries.filter(c=>c!=="WORLD").slice(0,2).map(c=>NAMES[c]).join("، ");
+  d.innerHTML=(it.image?`<img loading="lazy" referrerpolicy="no-referrer" alt="" src="${it.image.replace(/"/g,"")}" onerror="this.remove()">`:"")+
+  `<div class="body"><div class="row">${it.breaking?'<span class="brk">عاجل</span>':""}<span class="tag">${it.topic}</span>${ctry?`<span>${ctry}</span>`:""}<span>${ago(it.published)}</span><span>${num(it.sources.length)} ${it.sources.length>2?"مصادر":it.sources.length===2?"مصدران":"مصدر"}</span></div>
+  <h2></h2><div class="orig"></div><p class="short"></p><p class="long"></p><button class="more">المزيد</button>
+  <div class="srcs"><div class="row" style="margin-bottom:4px">القراءة من المصدر الأصلي:</div></div></div>`;
+  d.querySelector("h2").textContent=it.title;
+  const o=d.querySelector(".orig");if(S.orig&&it.title_orig)o.textContent=it.title_orig;else o.remove();
+  d.querySelector(".short").textContent=it.short;d.querySelector(".long").textContent=it.long;
+  const srcs=d.querySelector(".srcs");
+  for(const s of it.sources){const a=document.createElement("a");a.className="srcbtn";a.target="_blank";a.rel="noopener noreferrer";a.href=s.url;a.textContent=s.name;srcs.appendChild(a)}
+  const more=d.querySelector(".more");more.onclick=()=>{d.classList.toggle("open");more.textContent=d.classList.contains("open")?"إخفاء":"المزيد"};
+  box.appendChild(d)}
+}
+async function load(){
+ try{const r=await fetch("data/feed.json?"+Date.now());const j=await r.json();S.items=j.items;S.updated=j.updated;render()}
+ catch{$("meta").textContent="تعذر تحميل الأخبار الآن"}}
+$("q").oninput=e=>{S.q=e.target.value.trim();render()};
+$("sort").onclick=()=>{S.sort=S.sort==="time"?"rank":"time";render()};
+$("openSet").onclick=()=>{$("exWords").value=S.words.join("\n");$("exSrc").value=S.srcs.join("\n");$("showOrig").checked=S.orig;$("set").showModal()};
+$("save").onclick=()=>{S.words=$("exWords").value.split("\n").map(x=>x.trim()).filter(Boolean);S.srcs=$("exSrc").value.split("\n").map(x=>x.trim()).filter(Boolean);S.orig=$("showOrig").checked;sv("exWords",S.words);sv("exSrc",S.srcs);sv("orig",S.orig);$("set").close();render()};
+load();setInterval(load,120000);
+if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{});
+</script>
+</body>
+</html>

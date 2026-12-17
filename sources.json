@@ -1,0 +1,54 @@
+[
+  {"id": "alraimedia", "name": "الراي", "country": "KW", "homepage": "https://www.alraimedia.com", "lang": "ar", "type": "صحيفة"},
+  {"id": "alqabas", "name": "القبس", "country": "KW", "homepage": "https://www.alqabas.com", "lang": "ar", "type": "صحيفة"},
+  {"id": "alanba", "name": "الأنباء", "country": "KW", "homepage": "https://www.alanba.com.kw", "lang": "ar", "type": "صحيفة"},
+  {"id": "aljarida", "name": "الجريدة", "country": "KW", "homepage": "https://www.aljarida.com", "lang": "ar", "type": "صحيفة"},
+  {"id": "alwasat-kw", "name": "الوسط الكويتية", "country": "KW", "homepage": "https://www.alwasat.com.kw", "lang": "ar", "type": "صحيفة"},
+  {"id": "alseyassah", "name": "السياسة", "country": "KW", "homepage": "https://www.alseyassah.com", "lang": "ar", "type": "صحيفة"},
+  {"id": "kuna", "name": "كونا", "country": "KW", "homepage": "https://www.kuna.net.kw", "lang": "ar", "type": "وكالة"},
+  {"id": "arabtimes", "name": "عرب تايمز", "country": "KW", "homepage": "https://www.arabtimesonline.com", "lang": "en", "type": "صحيفة"},
+  {"id": "kuwaittimes", "name": "كويت تايمز", "country": "KW", "homepage": "https://kuwaittimes.com", "lang": "en", "type": "صحيفة"},
+
+  {"id": "okaz", "name": "عكاظ", "country": "SA", "homepage": "https://www.okaz.com.sa", "lang": "ar", "type": "صحيفة"},
+  {"id": "alwatan-sa", "name": "الوطن السعودية", "country": "SA", "homepage": "https://www.alwatan.com.sa", "lang": "ar", "type": "صحيفة"},
+  {"id": "alriyadh", "name": "الرياض", "country": "SA", "homepage": "https://www.alriyadh.com", "lang": "ar", "type": "صحيفة"},
+  {"id": "alyaum", "name": "اليوم", "country": "SA", "homepage": "https://www.alyaum.com", "lang": "ar", "type": "صحيفة"},
+  {"id": "spa", "name": "واس", "country": "SA", "homepage": "https://www.spa.gov.sa", "lang": "ar", "type": "وكالة"},
+  {"id": "ajel", "name": "عاجل", "country": "SA", "homepage": "https://ajel.sa", "lang": "ar", "type": "صحيفة"},
+
+  {"id": "alkhaleej", "name": "الخليج الإماراتية", "country": "AE", "homepage": "https://www.alkhaleej.ae", "lang": "ar", "type": "صحيفة"},
+  {"id": "albayan", "name": "البيان", "country": "AE", "homepage": "https://www.albayan.ae", "lang": "ar", "type": "صحيفة"},
+  {"id": "alittihad", "name": "الاتحاد", "country": "AE", "homepage": "https://www.alittihad.ae", "lang": "ar", "type": "صحيفة"},
+  {"id": "emaratalyoum", "name": "الإمارات اليوم", "country": "AE", "homepage": "https://www.emaratalyoum.com", "lang": "ar", "type": "صحيفة"},
+  {"id": "wam", "name": "وام", "country": "AE", "homepage": "https://www.wam.ae/ar", "lang": "ar", "type": "وكالة"},
+
+  {"id": "raya", "name": "الراية القطرية", "country": "QA", "homepage": "https://www.raya.com", "lang": "ar", "type": "صحيفة"},
+  {"id": "alsharq", "name": "الشرق القطرية", "country": "QA", "homepage": "https://al-sharq.com", "lang": "ar", "type": "صحيفة"},
+  {"id": "alarab-qa", "name": "العرب القطرية", "country": "QA", "homepage": "https://www.alarab.qa", "lang": "ar", "type": "صحيفة"},
+  {"id": "qna", "name": "قنا", "country": "QA", "homepage": "https://www.qna.org.qa/ar", "lang": "ar", "type": "وكالة"},
+
+  {"id": "akhbar-alkhaleej", "name": "أخبار الخليج", "country": "BH", "homepage": "https://www.akhbar-alkhaleej.com", "lang": "ar", "type": "صحيفة"},
+  {"id": "alwatannews", "name": "الوطن البحرينية", "country": "BH", "homepage": "https://www.alwatannews.net", "lang": "ar", "type": "صحيفة"},
+  {"id": "bna", "name": "بنا", "country": "BH", "homepage": "https://www.bna.bh/ar", "lang": "ar", "type": "وكالة"},
+
+  {"id": "omandaily", "name": "عمان", "country": "OM", "homepage": "https://www.omandaily.om", "lang": "ar", "type": "صحيفة"},
+  {"id": "shabiba", "name": "الشبيبة", "country": "OM", "homepage": "https://shabiba.com", "lang": "ar", "type": "صحيفة"},
+  {"id": "ona", "name": "وكالة الأنباء العمانية", "country": "OM", "homepage": "https://omannews.gov.om", "lang": "ar", "type": "وكالة"},
+
+  {"id": "aljazeera", "name": "الجزيرة", "country": "INT", "homepage": "https://www.aljazeera.net", "lang": "ar", "type": "قناة"},
+  {"id": "alarabiya", "name": "العربية", "country": "INT", "homepage": "https://www.alarabiya.net", "lang": "ar", "type": "قناة"},
+  {"id": "skynewsarabia", "name": "سكاي نيوز عربية", "country": "INT", "homepage": "https://www.skynewsarabia.com", "lang": "ar", "type": "قناة"},
+  {"id": "bbc-ar", "name": "بي بي سي عربي", "country": "INT", "homepage": "https://www.bbc.com/arabic", "lang": "ar", "type": "قناة", "feeds": ["https://feeds.bbci.co.uk/arabic/rss.xml"]},
+  {"id": "cnn-ar", "name": "سي إن إن بالعربية", "country": "INT", "homepage": "https://arabic.cnn.com", "lang": "ar", "type": "قناة"},
+  {"id": "rt-ar", "name": "روسيا اليوم", "country": "INT", "homepage": "https://arabic.rt.com", "lang": "ar", "type": "قناة"},
+  {"id": "france24-ar", "name": "فرانس 24", "country": "INT", "homepage": "https://www.france24.com/ar", "lang": "ar", "type": "قناة"},
+  {"id": "dw-ar", "name": "دي دبليو عربية", "country": "INT", "homepage": "https://www.dw.com/ar", "lang": "ar", "type": "قناة", "feeds": ["https://rss.dw.com/rdf/rss-ar-all"]},
+  {"id": "euronews-ar", "name": "يورونيوز", "country": "INT", "homepage": "https://arabic.euronews.com", "lang": "ar", "type": "قناة"},
+  {"id": "asharq", "name": "الشرق بلومبرغ", "country": "INT", "homepage": "https://asharq.com", "lang": "ar", "type": "قناة"},
+  {"id": "cnbc-ar", "name": "سي إن بي سي عربية", "country": "INT", "homepage": "https://www.cnbcarabia.com", "lang": "ar", "type": "قناة"},
+  {"id": "youm7", "name": "اليوم السابع", "country": "EG", "homepage": "https://www.youm7.com", "lang": "ar", "type": "صحيفة"},
+  {"id": "ahram", "name": "الأهرام", "country": "EG", "homepage": "https://gate.ahram.org.eg", "lang": "ar", "type": "صحيفة"},
+
+  {"id": "bbc-en", "name": "بي بي سي (إنجليزي)", "country": "INT", "homepage": "https://www.bbc.com/news", "lang": "en", "type": "قناة", "feeds": ["https://feeds.bbci.co.uk/news/world/rss.xml"]},
+  {"id": "aljazeera-en", "name": "الجزيرة (إنجليزي)", "country": "INT", "homepage": "https://www.aljazeera.com", "lang": "en", "type": "قناة", "feeds": ["https://www.aljazeera.com/xml/rss/all.xml"]}
+]
