@@ -1,0 +1,639 @@
+{
+ "updated": "2026-12-26T19:41:27Z",
+ "sources": [
+  {
+   "id": "alraimedia",
+   "name": "الراي",
+   "country": "KW",
+   "feeds": [
+    {
+     "url": "https://news.google.com/rss/search?q=site:alraimedia.com&hl=ar&gl=SA&ceid=SA:ar",
+     "kind": "gnews"
+    }
+   ],
+   "status": "ok",
+   "new_last_run": 0,
+   "last_error": null
+  },
+  {
+   "id": "alqabas",
+   "name": "القبس",
+   "country": "KW",
+   "feeds": [
+    {
+     "url": "https://news.google.com/rss/search?q=site:alqabas.com&hl=ar&gl=SA&ceid=SA:ar",
+     "kind": "gnews"
+    }
+   ],
+   "status": "ok",
+   "new_last_run": 0,
+   "last_error": null
+  },
+  {
+   "id": "alanba",
+   "name": "الأنباء",
+   "country": "KW",
+   "feeds": [
+    {
+     "url": "https://news.google.com/rss/search?q=site:alanba.com.kw&hl=ar&gl=SA&ceid=SA:ar",
+     "kind": "gnews"
+    }
+   ],
+   "status": "ok",
+   "new_last_run": 0,
+   "last_error": null
+  },
+  {
+   "id": "aljarida",
+   "name": "الجريدة",
+   "country": "KW",
+   "feeds": [
+    {
+     "url": "https://news.google.com/rss/search?q=site:aljarida.com&hl=ar&gl=SA&ceid=SA:ar",
+     "kind": "gnews"
+    }
+   ],
+   "status": "ok",
+   "new_last_run": 0,
+   "last_error": null
+  },
+  {
+   "id": "alwasat-kw",
+   "name": "الوسط الكويتية",
+   "country": "KW",
+   "feeds": [
+    {
+     "url": "https://news.google.com/rss/search?q=site:alwasat.com.kw&hl=ar&gl=SA&ceid=SA:ar",
+     "kind": "gnews"
+    }
+   ],
+   "status": "ok",
+   "new_last_run": 0,
+   "last_error": null
+  },
+  {
+   "id": "alseyassah",
+   "name": "السياسة",
+   "country": "KW",
+   "feeds": [
+    {
+     "url": "https://news.google.com/rss/search?q=site:alseyassah.com&hl=ar&gl=SA&ceid=SA:ar",
+     "kind": "gnews"
+    }
+   ],
+   "status": "ok",
+   "new_last_run": 0,
+   "last_error": null
+  },
+  {
+   "id": "kuna",
+   "name": "كونا",
+   "country": "KW",
+   "feeds": [
+    {
+     "url": "https://news.google.com/rss/search?q=site:kuna.net.kw&hl=ar&gl=SA&ceid=SA:ar",
+     "kind": "gnews"
+    }
+   ],
+   "status": "ok",
+   "new_last_run": 0,
+   "last_error": null
+  },
+  {
+   "id": "arabtimes",
+   "name": "عرب تايمز",
+   "country": "KW",
+   "feeds": [
+    {
+     "url": "https://news.google.com/rss/search?q=site:arabtimesonline.com&hl=ar&gl=SA&ceid=SA:ar",
+     "kind": "gnews"
+    }
+   ],
+   "status": "ok",
+   "new_last_run": 0,
+   "last_error": null
+  },
+  {
+   "id": "kuwaittimes",
+   "name": "كويت تايمز",
+   "country": "KW",
+   "feeds": [
+    {
+     "url": "https://news.google.com/rss/search?q=site:kuwaittimes.com&hl=ar&gl=SA&ceid=SA:ar",
+     "kind": "gnews"
+    }
+   ],
+   "status": "ok",
+   "new_last_run": 0,
+   "last_error": null
+  },
+  {
+   "id": "okaz",
+   "name": "عكاظ",
+   "country": "SA",
+   "feeds": [
+    {
+     "url": "https://news.google.com/rss/search?q=site:okaz.com.sa&hl=ar&gl=SA&ceid=SA:ar",
+     "kind": "gnews"
+    }
+   ],
+   "status": "ok",
+   "new_last_run": 0,
+   "last_error": null
+  },
+  {
+   "id": "alwatan-sa",
+   "name": "الوطن السعودية",
+   "country": "SA",
+   "feeds": [
+    {
+     "url": "https://www.alwatan.com.sa/rss.xml",
+     "kind": "native"
+    }
+   ],
+   "status": "ok",
+   "new_last_run": 0,
+   "last_error": null
+  },
+  {
+   "id": "alriyadh",
+   "name": "الرياض",
+   "country": "SA",
+   "feeds": [
+    {
+     "url": "https://news.google.com/rss/search?q=site:alriyadh.com&hl=ar&gl=SA&ceid=SA:ar",
+     "kind": "gnews"
+    }
+   ],
+   "status": "ok",
+   "new_last_run": 0,
+   "last_error": null
+  },
+  {
+   "id": "alyaum",
+   "name": "اليوم",
+   "country": "SA",
+   "feeds": [
+    {
+     "url": "https://news.google.com/rss/search?q=site:alyaum.com&hl=ar&gl=SA&ceid=SA:ar",
+     "kind": "gnews"
+    }
+   ],
+   "status": "ok",
+   "new_last_run": 0,
+   "last_error": null
+  },
+  {
+   "id": "spa",
+   "name": "واس",
+   "country": "SA",
+   "feeds": [
+    {
+     "url": "https://news.google.com/rss/search?q=site:spa.gov.sa&hl=ar&gl=SA&ceid=SA:ar",
+     "kind": "gnews"
+    }
+   ],
+   "status": "ok",
+   "new_last_run": 0,
+   "last_error": null
+  },
+  {
+   "id": "ajel",
+   "name": "عاجل",
+   "country": "SA",
+   "feeds": [
+    {
+     "url": "https://ajel.sa/rss.xml",
+     "kind": "native"
+    }
+   ],
+   "status": "ok",
+   "new_last_run": 0,
+   "last_error": null
+  },
+  {
+   "id": "alkhaleej",
+   "name": "الخليج الإماراتية",
+   "country": "AE",
+   "feeds": [
+    {
+     "url": "https://news.google.com/rss/search?q=site:alkhaleej.ae&hl=ar&gl=AE&ceid=AE:ar",
+     "kind": "gnews"
+    }
+   ],
+   "status": "ok",
+   "new_last_run": 0,
+   "last_error": null
+  },
+  {
+   "id": "albayan",
+   "name": "البيان",
+   "country": "AE",
+   "feeds": [
+    {
+     "url": "https://news.google.com/rss/search?q=site:albayan.ae&hl=ar&gl=AE&ceid=AE:ar",
+     "kind": "gnews"
+    }
+   ],
+   "status": "ok",
+   "new_last_run": 0,
+   "last_error": null
+  },
+  {
+   "id": "alittihad",
+   "name": "الاتحاد",
+   "country": "AE",
+   "feeds": [
+    {
+     "url": "https://news.google.com/rss/search?q=site:alittihad.ae&hl=ar&gl=AE&ceid=AE:ar",
+     "kind": "gnews"
+    }
+   ],
+   "status": "ok",
+   "new_last_run": 0,
+   "last_error": null
+  },
+  {
+   "id": "emaratalyoum",
+   "name": "الإمارات اليوم",
+   "country": "AE",
+   "feeds": [
+    {
+     "url": "https://news.google.com/rss/search?q=site:emaratalyoum.com&hl=ar&gl=AE&ceid=AE:ar",
+     "kind": "gnews"
+    }
+   ],
+   "status": "ok",
+   "new_last_run": 0,
+   "last_error": null
+  },
+  {
+   "id": "wam",
+   "name": "وام",
+   "country": "AE",
+   "feeds": [
+    {
+     "url": "https://news.google.com/rss/search?q=site:wam.ae&hl=ar&gl=AE&ceid=AE:ar",
+     "kind": "gnews"
+    }
+   ],
+   "status": "ok",
+   "new_last_run": 0,
+   "last_error": null
+  },
+  {
+   "id": "raya",
+   "name": "الراية القطرية",
+   "country": "QA",
+   "feeds": [
+    {
+     "url": "https://news.google.com/rss/search?q=site:raya.com&hl=ar&gl=SA&ceid=SA:ar",
+     "kind": "gnews"
+    }
+   ],
+   "status": "ok",
+   "new_last_run": 0,
+   "last_error": null
+  },
+  {
+   "id": "alsharq",
+   "name": "الشرق القطرية",
+   "country": "QA",
+   "feeds": [
+    {
+     "url": "https://news.google.com/rss/search?q=site:al-sharq.com&hl=ar&gl=SA&ceid=SA:ar",
+     "kind": "gnews"
+    }
+   ],
+   "status": "ok",
+   "new_last_run": 0,
+   "last_error": null
+  },
+  {
+   "id": "alarab-qa",
+   "name": "العرب القطرية",
+   "country": "QA",
+   "feeds": [
+    {
+     "url": "https://news.google.com/rss/search?q=site:alarab.qa&hl=ar&gl=SA&ceid=SA:ar",
+     "kind": "gnews"
+    }
+   ],
+   "status": "ok",
+   "new_last_run": 0,
+   "last_error": null
+  },
+  {
+   "id": "qna",
+   "name": "قنا",
+   "country": "QA",
+   "feeds": [
+    {
+     "url": "https://news.google.com/rss/search?q=site:qna.org.qa&hl=ar&gl=SA&ceid=SA:ar",
+     "kind": "gnews"
+    }
+   ],
+   "status": "ok",
+   "new_last_run": 0,
+   "last_error": null
+  },
+  {
+   "id": "akhbar-alkhaleej",
+   "name": "أخبار الخليج",
+   "country": "BH",
+   "feeds": [
+    {
+     "url": "https://news.google.com/rss/search?q=site:akhbar-alkhaleej.com&hl=ar&gl=SA&ceid=SA:ar",
+     "kind": "gnews"
+    }
+   ],
+   "status": "ok",
+   "new_last_run": 0,
+   "last_error": null
+  },
+  {
+   "id": "alwatannews",
+   "name": "الوطن البحرينية",
+   "country": "BH",
+   "feeds": [
+    {
+     "url": "https://news.google.com/rss/search?q=site:alwatannews.net&hl=ar&gl=SA&ceid=SA:ar",
+     "kind": "gnews"
+    }
+   ],
+   "status": "ok",
+   "new_last_run": 0,
+   "last_error": null
+  },
+  {
+   "id": "bna",
+   "name": "بنا",
+   "country": "BH",
+   "feeds": [
+    {
+     "url": "https://news.google.com/rss/search?q=site:bna.bh&hl=ar&gl=SA&ceid=SA:ar",
+     "kind": "gnews"
+    }
+   ],
+   "status": "ok",
+   "new_last_run": 0,
+   "last_error": null
+  },
+  {
+   "id": "omandaily",
+   "name": "عمان",
+   "country": "OM",
+   "feeds": [
+    {
+     "url": "https://news.google.com/rss/search?q=site:omandaily.om&hl=ar&gl=SA&ceid=SA:ar",
+     "kind": "gnews"
+    }
+   ],
+   "status": "ok",
+   "new_last_run": 0,
+   "last_error": null
+  },
+  {
+   "id": "shabiba",
+   "name": "الشبيبة",
+   "country": "OM",
+   "feeds": [
+    {
+     "url": "https://news.google.com/rss/search?q=site:shabiba.com&hl=ar&gl=SA&ceid=SA:ar",
+     "kind": "gnews"
+    }
+   ],
+   "status": "ok",
+   "new_last_run": 0,
+   "last_error": null
+  },
+  {
+   "id": "ona",
+   "name": "وكالة الأنباء العمانية",
+   "country": "OM",
+   "feeds": [
+    {
+     "url": "https://news.google.com/rss/search?q=site:omannews.gov.om&hl=ar&gl=SA&ceid=SA:ar",
+     "kind": "gnews"
+    }
+   ],
+   "status": "ok",
+   "new_last_run": 0,
+   "last_error": null
+  },
+  {
+   "id": "aljazeera",
+   "name": "الجزيرة",
+   "country": "INT",
+   "feeds": [
+    {
+     "url": "https://www.aljazeera.net/aljazeerarss/a7c186be-1baa-4bd4-9d80-a84db769f779/73d0e1b4-532f-45ef-b135-bfdff8b8cab9",
+     "kind": "native"
+    }
+   ],
+   "status": "ok",
+   "new_last_run": 0,
+   "last_error": null
+  },
+  {
+   "id": "alarabiya",
+   "name": "العربية",
+   "country": "INT",
+   "feeds": [
+    {
+     "url": "https://news.google.com/rss/search?q=site:alarabiya.net&hl=ar&gl=SA&ceid=SA:ar",
+     "kind": "gnews"
+    }
+   ],
+   "status": "ok",
+   "new_last_run": 0,
+   "last_error": null
+  },
+  {
+   "id": "skynewsarabia",
+   "name": "سكاي نيوز عربية",
+   "country": "INT",
+   "feeds": [
+    {
+     "url": "https://www.skynewsarabia.com/web/rss",
+     "kind": "native"
+    }
+   ],
+   "status": "ok",
+   "new_last_run": 0,
+   "last_error": null
+  },
+  {
+   "id": "bbc-ar",
+   "name": "بي بي سي عربي",
+   "country": "INT",
+   "feeds": [
+    {
+     "url": "https://feeds.bbci.co.uk/arabic/rss.xml",
+     "kind": "native"
+    }
+   ],
+   "status": "ok",
+   "new_last_run": 0,
+   "last_error": null
+  },
+  {
+   "id": "cnn-ar",
+   "name": "سي إن إن بالعربية",
+   "country": "INT",
+   "feeds": [
+    {
+     "url": "https://arabic.cnn.com/api/v1/rss/rss.xml",
+     "kind": "native"
+    },
+    {
+     "url": "https://arabic.cnn.com/rss",
+     "kind": "native"
+    }
+   ],
+   "status": "ok",
+   "new_last_run": 0,
+   "last_error": null
+  },
+  {
+   "id": "rt-ar",
+   "name": "روسيا اليوم",
+   "country": "INT",
+   "feeds": [
+    {
+     "url": "https://arabic.rt.com/rss/",
+     "kind": "native"
+    }
+   ],
+   "status": "ok",
+   "new_last_run": 1,
+   "last_error": null
+  },
+  {
+   "id": "france24-ar",
+   "name": "فرانس 24",
+   "country": "INT",
+   "feeds": [
+    {
+     "url": "https://www.france24.com/ar/rss",
+     "kind": "native"
+    }
+   ],
+   "status": "ok",
+   "new_last_run": 1,
+   "last_error": null
+  },
+  {
+   "id": "dw-ar",
+   "name": "دي دبليو عربية",
+   "country": "INT",
+   "feeds": [
+    {
+     "url": "https://rss.dw.com/rdf/rss-ar-all",
+     "kind": "native"
+    }
+   ],
+   "status": "ok",
+   "new_last_run": 0,
+   "last_error": null
+  },
+  {
+   "id": "euronews-ar",
+   "name": "يورونيوز",
+   "country": "INT",
+   "feeds": [
+    {
+     "url": "https://arabic.euronews.com/rss?level=theme&name=news",
+     "kind": "native"
+    }
+   ],
+   "status": "ok",
+   "new_last_run": 0,
+   "last_error": null
+  },
+  {
+   "id": "asharq",
+   "name": "الشرق بلومبرغ",
+   "country": "INT",
+   "feeds": [
+    {
+     "url": "https://asharq.com/rss.xml",
+     "kind": "native"
+    }
+   ],
+   "status": "ok",
+   "new_last_run": 0,
+   "last_error": null
+  },
+  {
+   "id": "cnbc-ar",
+   "name": "سي إن بي سي عربية",
+   "country": "INT",
+   "feeds": [
+    {
+     "url": "https://news.google.com/rss/search?q=site:cnbcarabia.com&hl=ar&gl=SA&ceid=SA:ar",
+     "kind": "gnews"
+    }
+   ],
+   "status": "ok",
+   "new_last_run": 0,
+   "last_error": null
+  },
+  {
+   "id": "youm7",
+   "name": "اليوم السابع",
+   "country": "EG",
+   "feeds": [
+    {
+     "url": "https://www.youm7.com/rss/SectionRss?SectionID=65",
+     "kind": "native"
+    }
+   ],
+   "status": "ok",
+   "new_last_run": 0,
+   "last_error": null
+  },
+  {
+   "id": "ahram",
+   "name": "الأهرام",
+   "country": "EG",
+   "feeds": [
+    {
+     "url": "https://news.google.com/rss/search?q=site:gate.ahram.org.eg&hl=ar&gl=EG&ceid=EG:ar",
+     "kind": "gnews"
+    }
+   ],
+   "status": "ok",
+   "new_last_run": 0,
+   "last_error": null
+  },
+  {
+   "id": "bbc-en",
+   "name": "بي بي سي (إنجليزي)",
+   "country": "INT",
+   "feeds": [
+    {
+     "url": "https://feeds.bbci.co.uk/news/world/rss.xml",
+     "kind": "native"
+    }
+   ],
+   "status": "ok",
+   "new_last_run": 0,
+   "last_error": null
+  },
+  {
+   "id": "aljazeera-en",
+   "name": "الجزيرة (إنجليزي)",
+   "country": "INT",
+   "feeds": [
+    {
+     "url": "https://www.aljazeera.com/xml/rss/all.xml",
+     "kind": "native"
+    }
+   ],
+   "status": "ok",
+   "new_last_run": 0,
+   "last_error": null
+  }
+ ]
+}
